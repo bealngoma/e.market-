@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Votre Panier</title>
+    <link rel="stylesheet" href="panier1.css">
+    <link rel="stylesheet" href="cart2.js">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <!-- SECTION GAUCHE : LISTE DES PRODUITS -->
+    <div class="container">
+        <div class="cart-items-section">
+            <h1>Mon Panier d'Achat</h1>
+
+            <!-- PRODUIT 1 -->
+            <div class="product-card" data-price="10000">
+                <img src="Lisopaine.jpeg" alt="Image d'un produit 1" class="product-image">
+                <div class="product-details">
+                    <span class="product-name">Nom du produit A</span>
+                    <span class="product-info">Description courte ou couleur/taille</span>
+                </div>
+                <div class="product-price">10000 XAF</div>
+                
+                <div class="quantity-control">
+                    <button class="quantity-btn minus-btn">-</button>
+                    <input type="number" class="quantity-input" value="1" min="1" readonly>
+                    <button class="quantity-btn plus-btn">+</button>
+                </div>
+                
+                <button class="delete-btn" aria-label="Supprimer le produit">
+                    <i class="fas fa-trash-alt"></i>
+                </button>
+            </div>
+            
+            <!-- PRODUIT 2 -->
+            <div class="product-card" data-price="5000">
+                <img src="juvamine.jpeg" alt="Image d'un produit 2" class="product-image">
+                <div class="product-details">
+                    <span class="product-name">Nom du produit B</span>
+                    <span class="product-info">Autre description courte</span>
+                </div>
+                <div class="product-price">5000 XAF</div>
+                
+                <div class="quantity-control">
+                    <button class="quantity-btn minus-btn">-</button>
+                    <input type="number" class="quantity-input" value="2" min="1" readonly>
+                    <button class="quantity-btn plus-btn">+</button>
+                </div>
+                
+                <button class="delete-btn" aria-label="Supprimer le produit">
+                    <i class="fas fa-trash-alt"></i>
+                </button>
+            </div>
+            
+            <!-- PRODUIT 3 -->
+            <div class="product-card" data-price="20000">
+                <img src="Humex.jpeg" alt="Image d'un produit 3" class="product-image">
+                <div class="product-details">
+                    <span class="product-name">Nom du produit C</span>
+                    <span class="product-info">Dernière description courte</span>
+                </div>
+                <div class="product-price">20000 XAF</div>
+                
+                <div class="quantity-control">
+                    <button class="quantity-btn minus-btn">-</button>
+                    <input type="number" class="quantity-input" value="1" min="1" readonly>
+                    <button class="quantity-btn plus-btn">+</button>
+                </div>
+                
+                <button class="delete-btn" aria-label="Supprimer le produit">
+                    <i class="fas fa-trash-alt"></i>
+                </button>
+            </div>
+            
+            </div>
+        
+            <!-- SECTION DROITE : RÉCAP PANIER -->
+        <div class="order-summary-section">
+            <h2>Votre commande</h2>
+            
+            <div class="summary-line">
+                <span>Total article</span>
+                <span class="summary-value" id="total-articles">0</span>
+            </div>
+            <hr> <div class="summary-line">
+                <span>Discount</span>
+                <span class="summary-value" id="discount-value">0 XAF</span>
+            </div>
+            
+            <div class="summary-line total-price-line">
+                <span>Prix Total</span>
+                <span class="summary-value" id="total-price">0 XAF</span>
+            </div>
+            
+            <button class="checkout-btn">Let's go</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

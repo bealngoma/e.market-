@@ -1,0 +1,316 @@
+ /* Déclaration de variables (couleurs) */
+:root{
+    --white-clr : white;
+    --gray-white : #e6e6e6;
+    --gray-light : #d7d7d7;
+    --gray-light-dark : #969595;
+    --gray-dark : #333;
+    --dark-clr : #000000;
+    --red-dark : #922519;
+    --red-light : #e74c3c;
+    --green-light :  #1c7667;
+    --green-white : #1E937E;
+    --green-spac : #e5f9f8;
+}
+
+/* Importation d'une police Google Fonts pour un look moderne et lisible */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* --- Rénitialisation des styles de base --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Facilite le calcul des tailles (bordures et padding inclus dans width/height) */
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--white-clr); /* Arrière-plan très clair */
+    padding: 20px;
+}
+
+/* --- Mise en page principale (Container) --- */
+.container {
+    max-width: 1200px;
+    margin: 40px auto; /* Centre le conteneur sur la page */
+    display: flex;
+    gap: 30px; /* Espace entre les deux colonnes (produits et résumé) */
+}
+
+/* --- Section des produits du panier (Colonne de gauche) --- */
+.cart-items-section {
+    flex: 2; /* Prend plus d'espace (2/3 de la largeur) */
+}
+
+.cart-items-section h1 {
+    font-size: 1.8rem;
+    color: var(--gray-dark);
+    margin-bottom: 25px;
+}
+
+/* Style de la carte de produit unique */
+.product-card {
+    display: flex;
+    align-items: center;
+    background-color: var(--white-clr);
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    /* Ombre subtile pour l'effet de box dans l'image d'origine */
+    box-shadow: 0 4px 12px var(--gray-light); 
+    transition: transform 0.2s; /* Belle transition au survol */
+}
+
+.product-card:hover {
+    transform: translateY(-2px); /* Léger soulèvement au survol */
+}
+
+.product-image {
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+    object-fit: cover;
+    margin-right: 15px;
+    /* Remplacer cette image par défaut (hachurée dans l'image d'origine) */
+    background-color: var(--gray-light); 
+}
+
+.product-details {
+    flex-grow: 1; /* Prend l'espace restant au centre */
+}
+
+.product-name {
+    display: block;
+    font-weight: 600;
+    color: var(--gray-dark);
+}
+
+.product-info {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--gray-light-dark);
+}
+
+.product-price {
+    font-weight: 600;
+    color: var(--green-white); /* Vert pour le prix */
+    margin: 0 20px;
+    min-width: 100px; /* Assure un alignement sur les grands prix */
+    text-align: right;
+}
+
+/* Contrôle de la quantité (+ / -) */
+.quantity-control {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--gray-light);
+    border-radius: 5px;
+    margin-right: 20px;
+    overflow: hidden; /* Empêche les boutons de déborder de la bordure */
+}
+
+.quantity-btn {
+    background-color: var(--gray-white);
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.quantity-btn:hover {
+    background-color: var(--gray-light);
+}
+
+.quantity-input {
+    width: 40px;
+    text-align: center;
+    border: none;
+    font-weight: 600;
+    -moz-appearance: textfield; /* Cache les flèches du input number sur Firefox */
+}
+
+.quantity-input::-webkit-outer-spin-button,
+.quantity-input::-webkit-inner-spin-button {
+    -webkit-appearance: none; /* Cache les flèches du input number sur Chrome/Safari */
+    margin: 0;
+}
+
+/* Bouton Supprimer (poubelle rouge) */
+.delete-btn {
+    background: none;
+    border: none;
+    color: var(--red-light); /* Rouge vif pour l'alerte/suppression */
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 5px;
+    margin-left: 10px;
+    transition: color 0.2s;
+}
+
+.delete-btn:hover {
+    color: var(--red-dark);
+}
+
+
+/* --- Section du résumé de la commande (Colonne de droite) --- */
+
+
+.order-summary-section {
+    flex: 1; /* Prend 1/3 de la largeur */
+    background-color: var(--green-spac);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px var(--gray-light); /* Ombre un peu plus prononcée que les cartes */
+    height: fit-content; /* S'adapte au contenu, ne s'étend pas sur toute la hauteur */
+}
+
+.order-summary-section h2 {
+    font-size: 1.5rem;
+    color: var(--dark-clr);
+    margin-bottom: 30px;
+    border-bottom: 2px solid var(--gray-light-dark); /* Sous-ligne pour le titre 'Votre commande' */
+    padding-bottom: 10px;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 1rem;
+    color: var(--gray-dark);
+}
+
+.summary-line.total-price-line {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--gray-dark); /* Prix total mis en évidence */
+    margin-top: 25px;
+}
+
+#total-articles {
+    font-weight: 600;
+}
+
+/* Séparateur horizontal */
+hr {
+    border: none;
+    border-top: 1px solid var(--gray-light);
+    margin: 10px 0;
+}
+
+/* Bouton "Let's go" */
+.checkout-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--green-white); /* Couleur sombre chic */
+    color: var(--white-clr);
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    margin-top: 30px;
+}
+
+.checkout-btn:hover {
+    background-color: var(--green-light);
+}
+
+/* --- Média Queries pour le Responsive Design --- */
+
+/* Pour les tablettes et les écrans plus petits */
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column; /* Les deux colonnes s'empilent verticalement */
+        margin: 20px auto;
+        padding: 0 10px;
+    }
+    
+    .cart-items-section,
+    .order-summary-section {
+        flex: auto; /* Ils prennent la largeur entière */
+    }
+    
+    .product-card {
+        flex-wrap: wrap; /* Permet aux éléments de passer à la ligne */
+        justify-content: space-between; /* Espacement optimal sur mobile */
+        padding: 15px;
+    }
+
+    .product-image {
+        width: 60px;
+        height: 60px;
+        margin-right: 10px;
+    }
+
+    .product-details {
+        min-width: 120px; /* Assure un minimum de place pour le nom/desc. */
+        margin-right: auto; /* Pousse les autres éléments à droite */
+    }
+    
+    /* Regroupe la quantité et le prix sur une nouvelle ligne en bas */
+    .product-price, 
+    .quantity-control {
+        margin-top: 10px; /* Ajoute de l'espace */
+    }
+    
+    .product-price {
+        order: 4; /* Force le prix à apparaître en bas à droite */
+    }
+    
+    .quantity-control {
+        order: 3; /* Force le contrôle de quantité à apparaître en bas à gauche */
+    }
+    
+    .delete-btn {
+        order: 5; /* Place la poubelle après le prix et la quantité */
+        align-self: flex-end; /* Aligne la poubelle en bas à droite */
+        margin-left: 0;
+    }
+    
+    .product-details {
+        order: 2;
+    }
+}
+
+/* Pour les très petits écrans (smartphones) */
+@media (max-width: 480px) {
+    .product-card {
+        /* Simplifie encore plus la disposition */
+        display: grid;
+        grid-template-columns: 60px 1fr auto; /* Image | Détails | Prix/Poubelle */
+        gap: 10px;
+    }
+    
+    .product-image {
+        grid-row: 1 / span 2; /* L'image s'étend sur deux lignes */
+        margin: 0;
+    }
+    
+    .product-details {
+        grid-column: 2 / 3;
+        margin: 0;
+    }
+    
+    .product-price {
+        grid-column: 3 / 4;
+        order: initial;
+        text-align: right;
+    }
+    
+    .quantity-control {
+        grid-column: 2 / 3;
+        order: initial;
+        justify-self: start;
+        margin-top: 0;
+    }
+    
+    .delete-btn {
+        grid-column: 3 / 4;
+        order: initial;
+        align-self: center;
+        margin: 0;
+    }
+}
