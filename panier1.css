@@ -7,6 +7,7 @@
     --gray-dark : #333;
     --dark-clr : #000000;
     --red-dark : #922519;
+    --green-dark : rgba(23,110,37,0.18);
     --red-light : #e74c3c;
     --green-light :  #1c7667;
     --green-white : #1E937E;
@@ -212,6 +213,7 @@ hr {
     cursor: pointer;
     transition: background-color 0.2s ease;
     margin-top: 30px;
+    box-shadow: 0 4px 10px var(--green-dark);
 }
 
 .checkout-btn:hover {
@@ -313,4 +315,5 @@ hr {
         align-self: center;
         margin: 0;
     }
+
 }
